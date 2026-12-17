@@ -104,7 +104,7 @@ credentials file outside the repository.
 ```python
 from pybman import Client
 
-with Client(username="...", password="...") as client:   # logs out on exit
+with Client(username="...", password="...") as client:  # logs out on exit
     me = client.whoami()
     print(me.login_name, me.roles)
 
@@ -112,8 +112,7 @@ with Client(username="...", password="...") as client:   # logs out on exit
     item = client.items.get("item_3015660")
     item["metadata"]["title"] = item["metadata"]["title"].strip()
     updated = client.items.update("item_3015660", item)
-    client.items.release("item_3015660", updated["lastModificationDate"],
-                         "remove whitespace")
+    client.items.release("item_3015660", updated["lastModificationDate"], "remove whitespace")
 
     # or in one step
     client.update_and_release("item_3015660", item, "remove whitespace")
@@ -123,17 +122,20 @@ Creating an item with an attached file:
 
 ```python
 staged_id = client.staging.upload("paper.pdf")  # must be staged first
-item = client.items.create({
-    "context": {"objectId": "ctx_924547"},
-    "metadata": {"title": "A new paper", "genre": "ARTICLE",
-                 "creators": [...]},
-    "files": [{
-        "visibility": "PUBLIC",
-        "storage": "INTERNAL_MANAGED",
-        "content": staged_id,
-        "metadata": {"title": "paper.pdf", "contentCategory": "publisher-version"},
-    }],
-})
+item = client.items.create(
+    {
+        "context": {"objectId": "ctx_924547"},
+        "metadata": {"title": "A new paper", "genre": "ARTICLE", "creators": [...]},
+        "files": [
+            {
+                "visibility": "PUBLIC",
+                "storage": "INTERNAL_MANAGED",
+                "content": staged_id,
+                "metadata": {"title": "paper.pdf", "contentCategory": "publisher-version"},
+            }
+        ],
+    }
+)
 client.items.submit(item["objectId"], item["lastModificationDate"], "please review")
 ```
 
@@ -154,7 +156,7 @@ try:
     client.items.get("item_does_not_exist")
 except NotFoundError:
     ...
-except PubManError as exc:   # base class of everything pybman raises
+except PubManError as exc:  # base class of everything pybman raises
     print(exc)
 ```
 
@@ -167,7 +169,7 @@ cleaning record collections are still available:
 from pybman import Client, Inspector
 
 client = Client()
-dataset = client.get_data(ctx_id="ctx_924547")   # scrolls everything
+dataset = client.get_data(ctx_id="ctx_924547")  # scrolls everything
 genres = dataset.get_genres()
 years = dataset.get_years()
 
@@ -190,12 +192,12 @@ from pybman.discovery import DataDiscovery
 discovery = DataDiscovery(crossref_mailto="you@example.org")  # polite pool
 
 report = discovery.for_doi("10.1038/s41586-020-2649-2")
-report.found            # True — at least one linked dataset exists
-report.summary()        # "datacite: 2; openaire: 0; scholexplorer: 5; ..."
-for hit in report.hits: # deduplicated across providers
+report.found  # True — at least one linked dataset exists
+report.summary()  # "datacite: 2; openaire: 0; scholexplorer: 5; ..."
+for hit in report.hits:  # deduplicated across providers
     print(hit.pid, hit.title, hit.publisher, hit.relation)
 
-report = discovery.for_orcid("0000-0003-1419-2405")   # datasets by author
+report = discovery.for_orcid("0000-0003-1419-2405")  # datasets by author
 
 # DOI-less publication, or a repository record without a formal DOI relation
 report = discovery.for_title(
