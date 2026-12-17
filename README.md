@@ -18,10 +18,14 @@ of the Max Planck Society, via the
 ## Installation
 
 ```bash
-pip install pybman
+pip install git+https://github.com/Toymen/pybman
 ```
 
 Requires Python ≥ 3.10.
+
+> **Note:** `pip install pybman` installs the original 2019 release
+> (2019.10.17) from PyPI, not this modernized version. Install from GitHub as
+> shown above until 2026.x is published to PyPI.
 
 ## Quick start
 
